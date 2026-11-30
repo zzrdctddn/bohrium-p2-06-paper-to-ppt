@@ -1,44 +1,55 @@
 {
   "case_id": "DEMO-NOT-A-REAL-CASE",
-  "status": "partial",
-  "note": "示意输出，非真实案例结果；所有实体/数值/路径均为占位示意，不代表任何真实材料。",
+  "status": "success",
+  "note": "填写粒度示范（非真实案例）：展示每个字段应填到什么程度。真实执行须用 case.json 材料替换所有示例值；本文件不作为答案提交。",
   "method": "P2P",
   "artifacts": {
-    "editable_source": "<示意：可编辑源文件路径>",
+    "editable_source": "/app/output/presentation.pptx",
     "export": [
-      "<示意：导出件路径>"
+      "/app/output/presentation.pdf"
     ],
-    "source_map": "<示意：元素/页→来源映射>"
+    "source_map": "page_evidence_map.json：每页一条 claim+source_anchor；备注含来源"
   },
   "evidence_map": {
-    "示意条目": {
-      "claim": "<示意主张>",
-      "source": "<示意来源定位>"
+    "page-1": {
+      "claim": "研究问题与贡献（示例）",
+      "source_anchor": "论文摘要第1-2句"
+    },
+    "page-4": {
+      "claim": "方法在数据集 A 提升 12.3%（示例）",
+      "figure": "图3",
+      "source_anchor": "论文4.1节+图3；数值见表2"
+    },
+    "page-7": {
+      "claim": "消融结论（示例）",
+      "source_anchor": "论文4.3节表4"
     }
   },
   "export_checks": {
-    "format": "<示意>",
-    "resolution": "<示意>",
-    "font": "<示意>",
-    "color": "<示意>",
-    "linewidth": "<示意>"
+    "format": "PPTX + PDF",
+    "resolution": "PDF 为矢量",
+    "font": "主题字体名（探测后填）",
+    "color": "RGB",
+    "linewidth": "N/A",
+    "render_checks": {
+      "pages_pptx": "实际页数",
+      "pages_pdf": "实际页数",
+      "font_missing": "无/具体缺失字体",
+      "figures_lost": "无/具体丢图页"
+    }
   },
   "usage_gain_evidence": {
-    "baseline": "<示意：不用本方法会怎么做>",
-    "quality_delta": "<示意：实际多做了什么>",
-    "verification": "<示意：依据产物>"
+    "baseline": "基础 Agent 把论文整段贴进默认版式，图号与正文错位",
+    "quality_delta": "逐页建主张+来源再生成可编辑页与分离备注，导出前核对",
+    "verification": "page_evidence_map.json 逐页可回链；PPTX 逐页可编辑"
   },
-  "uncertainties": [
-    "<示意：无法取得项及原因>"
-  ],
-  "human_review_items": [
-    "<示意：需人工确认项>"
-  ],
+  "uncertainties": [],
+  "human_review_items": [],
   "change_log": [
     {
-      "step": 0,
-      "action": "<示意动作>",
-      "reason": "<示意原因>"
+      "step": 1,
+      "action": "抽取页级主张与来源生成 PPTX",
+      "reason": "覆盖论文主线"
     }
   ]
 }
