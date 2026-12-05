@@ -35,6 +35,9 @@ license: MIT
 
 任一计数为 0 或字段缺失必须在 `uncertainties` 写明原因；本节不为凑字段新增空产物，也不覆盖已落盘的主产物。
 
+### v24 真实产物完成度锚点（务实优先，追求 complete & rigorous）
+交付前实测三项写入 `result.json`：① PPTX 页数 = `slide_contract` 指定页数，每页恰好一个主张 + 一条来源定位；② 若提供起始 deck，母版/版式/占位符逐项保留并记 `preserved_elements`，无起始 deck 写 `not_provided`；③ 字体/页码/页脚批量统一，PDF/PNG 预览与 PPTX 一致且导出参数实测。任一未达标记 `partial`，禁止空页或占位文本凑页数。
+
 ## 1. 执行契约（Harbor Harness，最高优先级）
 平台把本 Skill 装到 `/skills/weekly-skill`，用官方 DeepSeek Harness 在 3 个固定案例真实执行，预算仅 **64 请求 / 900 秒 / 每次 16384 tokens**。把预算花在真实内容与产物上，不要写长篇自述。
 
